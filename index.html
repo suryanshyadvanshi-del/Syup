@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nico Park — Developer, builder, creator</title>
+  <meta name="description" content="A portfolio in free fall. Nico Park builds playful Mac apps, iPhone utilities, 3D websites, and browser games — descending from 3,800 m down to touchdown.">
+  <meta name="theme-color" content="#cbe2f8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-intro" id="top">
+
+  <!-- ===================== SKY BACKDROP (4 crossfaded layers) ===================== -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__layer sky__layer--dawn"></div>
+    <div class="sky__layer sky__layer--day"></div>
+    <div class="sky__layer sky__layer--gold"></div>
+    <div class="sky__layer sky__layer--night"></div>
+    <div class="sun"></div>
+    <div class="stars" id="stars"></div>
+    <div class="moon" id="moon">
+      <i class="moon__crater moon__crater--1"></i>
+      <i class="moon__crater moon__crater--2"></i>
+      <i class="moon__crater moon__crater--3"></i>
+      <i class="moon__crater moon__crater--4"></i>
+    </div>
+    <div class="clouds clouds--back" id="cloudsBack"></div>
+  </div>
+  <div class="clouds clouds--front" id="cloudsFront" aria-hidden="true"></div>
+
+  <!-- ===================== CINEMATIC OPENING INTRO ===================== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__fog"></div>
+    <div class="intro__clouds">
+      <span class="intro__cloud intro__cloud--1"></span>
+      <span class="intro__cloud intro__cloud--2"></span>
+      <span class="intro__cloud intro__cloud--3"></span>
+    </div>
+    <div class="intro__bar intro__bar--top">
+      <span class="intro__caption">A portfolio in free fall</span>
+    </div>
+    <div class="intro__bar intro__bar--bottom">
+      <span class="intro__alt" id="introAlt">9,200 m</span>
+    </div>
+  </div>
+
+  <!-- ===================== PERSISTENT NAVIGATION & ALTIMETER ===================== -->
+  <header class="nav-wrap">
+    <nav class="nav" id="nav" aria-label="Primary navigation">
+      <a class="nav__logo" href="#top" aria-label="Back to top">&lt;/&gt;</a>
+      <span class="nav__sep" aria-hidden="true"></span>
+      <a class="nav__link is-active" href="#about" data-section="about">About</a>
+      <a class="nav__link" href="#work" data-section="work">Work</a>
+      <a class="nav__link nav__opt" href="#experience" data-section="experience">Experience</a>
+      <a class="nav__link" href="#contact" data-section="contact">Contact</a>
+    </nav>
+  </header>
+
+  <aside class="alt" id="alt" aria-label="Scroll altitude meter">
+    <span class="alt__label">altitude</span>
+    <div class="alt__rail">
+      <div class="alt__marker" id="altMarker">
+        <span class="alt__value" id="altValue">3,800 m</span>
+        <span class="alt__tick"></span>
+      </div>
+    </div>
+    <span class="alt__label">ground</span>
+  </aside>
+
+  <!-- ===================== FIXED CHARACTER ACTOR (moves across whole page) ===================== -->
+  <div class="actor" id="actor" data-state="sit" aria-hidden="true">
+    <div class="actor__inner" id="actorInner">
+      <!-- Wind streaks visible during free fall -->
+      <div class="actor__wind">
+        <i class="wind-line wind-line--1"></i>
+        <i class="wind-line wind-line--2"></i>
+        <i class="wind-line wind-line--3"></i>
+        <i class="wind-line wind-line--4"></i>
+        <i class="wind-line wind-line--5"></i>
+        <i class="wind-line wind-line--6"></i>
+      </div>
+
+      <svg class="actor__svg" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="diecut" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="4.6"/>
+            <feFlood flood-color="#ffffff" result="WHITE"/>
+            <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE"/>
+            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#142b4d" flood-opacity="0.24" in="OUTLINE" result="SHADOWED"/>
+            <feMerge>
+              <feMergeNode in="SHADOWED"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g filter="url(#diecut)" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Yo-yo & string hanging from left hand (viewer right) -->
+          <g class="c-yoyo">
+            <path class="c-yoyo__string" d="M196 149 L200 226" stroke="#14161a" stroke-width="2.4" fill="none"/>
+            <g class="c-yoyo__disc" transform="translate(200,232)">
+              <circle cx="0" cy="0" r="12.5" fill="#ff5a2b" stroke="#14161a" stroke-width="3.8"/>
+              <circle cx="0" cy="0" r="7.5" fill="#fffdf8" stroke="#14161a" stroke-width="2.2"/>
+              <path d="M-5 -2 L5 2 M-2 5 L2 -5" stroke="#ff5a2b" stroke-width="2.2"/>
+              <circle cx="0" cy="0" r="2.2" fill="#14161a"/>
+            </g>
+          </g>
+
+          <!-- Solid hips & cargo pants (eliminates white triangle gap) -->
+          <g class="c-legs">
+            <!-- Continuous hip/pelvis seat bridge -->
+            <path d="M100 182 L160 182 L164 214 L130 222 L96 214 Z" fill="#2c3340" stroke="#14161a" stroke-width="5"/>
+
+            <g class="c-leg c-leg--left">
+              <!-- Thigh + shin -->
+              <path d="M102 192 L88 214 L84 250 L114 252 L120 218 L128 206 Z" fill="#2c3340" stroke="#14161a" stroke-width="5"/>
+              <!-- Cargo pocket -->
+              <path d="M90 220 L103 222 L100 237 L87 235 Z" fill="#3b4659" stroke="#14161a" stroke-width="2.4"/>
+              <path d="M89 226 L101 228" stroke="#73839e" stroke-width="2"/>
+              <!-- Sneaker -->
+              <g transform="translate(72,245)">
+                <path d="M4 13 C4 4 17 2 32 4 C42 5 46 11 45 19 L4 19 Z" fill="#fffdf8" stroke="#14161a" stroke-width="4.4"/>
+                <path d="M4 15 L45 15 L45 20 L4 20 Z" fill="#ff5a2b" stroke="#14161a" stroke-width="3.2"/>
+                <path d="M17 6 L24 10 M23 5 L30 9" stroke="#14161a" stroke-width="2.4"/>
+              </g>
+            </g>
+
+            <g class="c-leg c-leg--right">
+              <path d="M158 192 L172 214 L176 250 L146 252 L140 218 L132 206 Z" fill="#2c3340" stroke="#14161a" stroke-width="5"/>
+              <path d="M170 220 L157 222 L160 237 L173 235 Z" fill="#3b4659" stroke="#14161a" stroke-width="2.4"/>
+              <path d="M171 226 L159 228" stroke="#73839e" stroke-width="2"/>
+              <!-- Sneaker -->
+              <g transform="translate(143,245)">
+                <path d="M42 13 C42 4 29 2 14 4 C4 5 0 11 1 19 L42 19 Z" fill="#fffdf8" stroke="#14161a" stroke-width="4.4"/>
+                <path d="M1 15 L42 15 L42 20 L1 20 Z" fill="#ff5a2b" stroke="#14161a" stroke-width="3.2"/>
+                <path d="M29 6 L22 10 M23 5 L16 9" stroke="#14161a" stroke-width="2.4"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Torso: orange zip hoodie over black tee -->
+          <g class="c-torso">
+            <path d="M104 114 C104 107 156 107 156 114 L160 192 L100 192 Z" fill="#181c24" stroke="#14161a" stroke-width="5"/>
+            <!-- Hoodie left panel -->
+            <path d="M104 112 L123 112 L122 192 L98 192 Z" fill="#ff5a2b" stroke="#14161a" stroke-width="5"/>
+            <!-- Hoodie right panel -->
+            <path d="M156 112 L137 112 L138 192 L162 192 Z" fill="#ff5a2b" stroke="#14161a" stroke-width="5"/>
+            <!-- Hoodie bottom hem -->
+            <rect x="98" y="182" width="64" height="10" rx="4" fill="#df451a" stroke="#14161a" stroke-width="4.2"/>
+            <!-- Subtle highlight crease -->
+            <path d="M106 126 L106 168" stroke="#ff855f" stroke-width="2.8" opacity="0.75"/>
+            <!-- Zipper / strings -->
+            <path d="M121 114 L121 140 M139 114 L139 138" stroke="#fffdf8" stroke-width="2.8"/>
+            <circle cx="121" cy="142" r="2.2" fill="#fffdf8" stroke="#14161a" stroke-width="1.5"/>
+            <circle cx="139" cy="140" r="2.2" fill="#fffdf8" stroke="#14161a" stroke-width="1.5"/>
+            <!-- </> chest badge -->
+            <g transform="translate(103,144) rotate(-5)">
+              <text x="0" y="10" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="9.5" fill="#fffdf8">&lt;/&gt;</text>
+            </g>
+            <!-- Hoodie collar ring -->
+            <path d="M104 112 C110 100 150 100 156 112" fill="#df451a" stroke="#14161a" stroke-width="4.5"/>
+          </g>
+
+          <!-- Right arm (viewer left) holding steaming coffee mug -->
+          <g class="c-arm c-arm--right">
+            <path d="M105 120 L76 144 L66 130" fill="none" stroke="#14161a" stroke-width="21"/>
+            <path d="M105 120 L76 144 L66 130" fill="none" stroke="#ff5a2b" stroke-width="12"/>
+            <!-- Hand -->
+            <circle cx="65" cy="128" r="8" fill="#e2a87c" stroke="#14161a" stroke-width="4"/>
+            <!-- Coffee mug -->
+            <g class="c-mug" transform="translate(46,108)">
+              <!-- Steam wisps -->
+              <g class="c-steam" stroke="#62738c" stroke-width="2.4" fill="none">
+                <path class="steam-1" d="M8 -6 C4 -13 12 -18 8 -25"/>
+                <path class="steam-2" d="M17 -4 C13 -11 21 -16 17 -22"/>
+              </g>
+              <!-- Coffee droplets (shown during free fall) -->
+              <g class="c-drops" fill="#6b3e26" stroke="none">
+                <circle class="drop-1" cx="6" cy="-14" r="3"/>
+                <circle class="drop-2" cx="15" cy="-24" r="2.2"/>
+                <circle class="drop-3" cx="22" cy="-12" r="2.6"/>
+              </g>
+              <!-- Handle -->
+              <path d="M23 7 C30 7 30 19 23 19" fill="none" stroke="#14161a" stroke-width="4"/>
+              <path d="M23 7 C28 7 28 19 23 19" fill="none" stroke="#fffdf8" stroke-width="1.8"/>
+              <!-- Mug body -->
+              <rect x="2" y="2" width="22" height="25" rx="4" fill="#fffdf8" stroke="#14161a" stroke-width="4"/>
+              <rect x="4" y="10" width="18" height="7" fill="#ff5a2b"/>
+              <ellipse cx="13" cy="3.5" rx="8" ry="2.2" fill="#5e3622"/>
+            </g>
+          </g>
+
+          <!-- Left arm (viewer right) holding yo-yo string -->
+          <g class="c-arm c-arm--left">
+            <path d="M155 120 L183 139 L196 149" fill="none" stroke="#14161a" stroke-width="21"/>
+            <path d="M155 120 L183 139 L196 149" fill="none" stroke="#ff5a2b" stroke-width="12"/>
+            <circle cx="196" cy="149" r="7.5" fill="#e2a87c" stroke="#14161a" stroke-width="4"/>
+          </g>
+
+          <!-- Head & expressive hair -->
+          <g class="c-head">
+            <!-- Neck -->
+            <rect x="122" y="96" width="16" height="16" rx="4" fill="#d89a6e" stroke="#14161a" stroke-width="4"/>
+            <!-- Ears -->
+            <circle cx="102" cy="80" r="8" fill="#d89a6e" stroke="#14161a" stroke-width="4"/>
+            <circle cx="158" cy="80" r="8" fill="#d89a6e" stroke="#14161a" stroke-width="4"/>
+            <!-- Face oval -->
+            <path d="M104 68 C104 49 156 49 156 68 C156 91 146 105 130 105 C114 105 104 91 104 68 Z" fill="#e2a87c" stroke="#14161a" stroke-width="4.8"/>
+            <!-- Cheek blush -->
+            <ellipse cx="114" cy="87" rx="4.5" ry="2.5" fill="#ec8d6c" opacity="0.55" stroke="none"/>
+            <ellipse cx="146" cy="87" rx="4.5" ry="2.5" fill="#ec8d6c" opacity="0.55" stroke="none"/>
+            <!-- Hair silhouette -->
+            <g class="c-hair">
+              <path d="M101 76 C93 66 95 51 106 49 C104 38 114 29 124 34 C130 22 142 25 143 36 C155 31 163 41 157 52 C168 55 168 69 158 76 C156 64 148 56 140 58 C136 51 128 53 125 60 C118 53 108 58 104 68 Z" fill="#151b26" stroke="#14161a" stroke-width="4.8"/>
+              <!-- Crisp hair sheen -->
+              <path d="M116 42 C121 37 129 37 134 40" stroke="#3c4b66" stroke-width="3" fill="none"/>
+            </g>
+
+            <!-- Eyebrows -->
+            <path class="brow brow--l" d="M112 72 Q119 69 124 72" stroke="#14161a" stroke-width="3" fill="none"/>
+            <path class="brow brow--r" d="M136 72 Q141 69 148 72" stroke="#14161a" stroke-width="3" fill="none"/>
+
+            <!-- Eyes (with subtle periodic blink) -->
+            <g class="c-eyes">
+              <g class="eye">
+                <circle cx="119" cy="80" r="4.8" fill="#14161a"/>
+                <circle cx="119" cy="80.5" r="2.6" fill="#d99326"/>
+                <circle cx="120.5" cy="78.5" r="1.4" fill="#fff"/>
+              </g>
+              <g class="eye">
+                <circle cx="141" cy="80" r="4.8" fill="#14161a"/>
+                <circle cx="141" cy="80.5" r="2.6" fill="#d99326"/>
+                <circle cx="142.5" cy="78.5" r="1.4" fill="#fff"/>
+              </g>
+            </g>
+
+            <!-- Minimal nose -->
+            <path d="M129 84 L128 89 L131 89" stroke="#9e6742" stroke-width="2.2" fill="none"/>
+
+            <!-- Mouths toggled by data-state -->
+            <path class="mouth mouth--smile" d="M123 94 Q130 99 137 94" stroke="#14161a" stroke-width="3" fill="none"/>
+            <ellipse class="mouth mouth--o" cx="130" cy="96" rx="5" ry="6.2" fill="#7a2722" stroke="#14161a" stroke-width="2.6"/>
+            <path class="mouth mouth--grin" d="M121 93 Q130 103 139 93 Z" fill="#fffdf8" stroke="#14161a" stroke-width="2.8"/>
+
+            <!-- Sweat drop (visible in brace/fall) -->
+            <path class="c-sweat" d="M161 60 C166 67 166 72 161 72 C156 72 156 67 161 60 Z" fill="#78c4ff" stroke="#14161a" stroke-width="2.4"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="page">
+
+    <!-- 1. HERO (3,800 m) -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__stage">
+        <h1 class="hero__name" id="heroName" aria-label="Nico">
+          <span class="hl">N</span><span class="hl">I</span><span class="hl">C</span><span class="hl">O</span>
+        </h1>
+
+        <!-- Office chair left behind when Nico jumps -->
+        <div class="chair-wrap" id="chairWrap" aria-hidden="true">
+          <svg class="chair" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#14161a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Caster wheels -->
+              <circle cx="90" cy="264" r="6" fill="#273245"/>
+              <circle cx="130" cy="272" r="6" fill="#273245"/>
+              <circle cx="170" cy="264" r="6" fill="#273245"/>
+              <!-- 5-star base -->
+              <path d="M130 226 L130 266 M130 245 L92 260 M130 245 L168 260" stroke="#6d819e" stroke-width="9"/>
+              <path d="M130 226 L130 266 M130 245 L92 260 M130 245 L168 260" stroke="#14161a" stroke-width="2.2"/>
+              <!-- Hydraulic shaft -->
+              <rect x="122" y="196" width="16" height="38" rx="4" fill="#7d90ad"/>
+              <!-- Backrest -->
+              <path d="M88 96 C88 72 172 72 172 96 L178 196 L82 196 Z" fill="#465c7a" stroke="#14161a" stroke-width="5"/>
+              <path d="M98 100 C98 86 162 86 162 100 L166 176 L94 176 Z" fill="#5e7696" stroke="none"/>
+              <!-- Subtle highlight trim -->
+              <path d="M104 94 C118 88 142 88 156 94" stroke="#9db2cf" stroke-width="2.6" fill="none"/>
+              <!-- Armrests -->
+              <path d="M74 164 L100 164 M160 164 L186 164" stroke="#2c3a4f" stroke-width="9"/>
+              <path d="M70 156 L96 156 M164 156 L190 156" stroke="#5e7696" stroke-width="7"/>
+              <!-- Seat cushion -->
+              <rect x="76" y="184" width="108" height="18" rx="8" fill="#3a4d66"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Impact ring & dust puffs for opening drop -->
+        <div class="intro-hit" id="introHit" aria-hidden="true">
+          <span class="intro-hit__ring"></span>
+          <span class="intro-hit__puff intro-hit__puff--l"></span>
+          <span class="intro-hit__puff intro-hit__puff--r"></span>
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__role"><span class="mono-mark">&lt;/&gt;</span> Developer, builder, creator</p>
+        <a class="hero__scroll" href="#about">Scroll to jump <span class="hero__arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT (~3,600 m - 3,150 m) -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="stickers" aria-hidden="true">
+        <!-- Mint 200 OK sticker -->
+        <div class="sticker sticker--ok" data-speed="-0.14">
+          <svg viewBox="0 0 130 56" fill="none">
+            <rect x="5" y="6" width="120" height="44" rx="22" fill="#9be7c4" stroke="#14161a" stroke-width="3.6"/>
+            <circle cx="28" cy="28" r="6" fill="#176d49"/>
+            <text x="44" y="34" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="18" fill="#101319">200 OK</text>
+          </svg>
+        </div>
+
+        <!-- Yellow git-branch sticker -->
+        <div class="sticker sticker--git" data-speed="0.18">
+          <svg viewBox="0 0 74 74" fill="none">
+            <circle cx="37" cy="37" r="31" fill="#ffcf3f" stroke="#14161a" stroke-width="3.6"/>
+            <path d="M27 23 L27 51 M27 42 C37 42 47 36 47 26" stroke="#14161a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="27" cy="22" r="5" fill="#fffdf8" stroke="#14161a" stroke-width="3.2"/>
+            <circle cx="27" cy="51" r="5" fill="#fffdf8" stroke="#14161a" stroke-width="3.2"/>
+            <circle cx="47" cy="25" r="5" fill="#ff5a2b" stroke="#14161a" stroke-width="3.2"/>
+          </svg>
+        </div>
+
+        <!-- Cream terminal sticker -->
+        <div class="sticker sticker--term" data-speed="0.12">
+          <svg viewBox="0 0 92 70" fill="none">
+            <rect x="4" y="4" width="84" height="62" rx="12" fill="#fffdf8" stroke="#14161a" stroke-width="3.6"/>
+            <path d="M4 22 L88 22" stroke="#14161a" stroke-width="3.2"/>
+            <circle cx="17" cy="13" r="3.4" fill="#ff5a2b"/>
+            <circle cx="29" cy="13" r="3.4" fill="#ffcf3f"/>
+            <circle cx="41" cy="13" r="3.4" fill="#9be7c4"/>
+            <path d="M22 36 L34 44 L22 52 M42 52 L58 52" stroke="#14161a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Esc keycap sticker -->
+        <div class="sticker sticker--esc" data-speed="-0.16">
+          <svg viewBox="0 0 84 74" fill="none">
+            <rect x="4" y="8" width="76" height="60" rx="14" fill="#e6ecf5" stroke="#14161a" stroke-width="3.6"/>
+            <rect x="10" y="10" width="64" height="46" rx="10" fill="#fffdf8" stroke="#14161a" stroke-width="3"/>
+            <text x="42" y="39" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="18" fill="#17324f">esc</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="about__inner">
+        <p class="eyebrow">About me</p>
+        <h2 class="about__title" id="aboutTitle">
+          I fall for<br>
+          <span class="dim">strange ideas.</span>
+        </h2>
+        <p class="about__body" id="aboutBody">I'm Nico, a developer who turns strange ideas into Mac apps, iPhone utilities, 3D websites and browser games, then films how they work. Most weeks there's a new build, and every one ships with its source code.</p>
+        <a class="cta-pill" href="#work">See what I've built <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED WORK (~3,100 m - 2,250 m) -->
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <div class="work__head">
+        <h2 class="title split-title" id="workTitle" data-split>Selected work.</h2>
+        <p class="work__blurb">Apps, experiments and 3D websites. Click any polaroid to peek under the hood and see how it works.</p>
+      </div>
+
+      <div class="cards-stage">
+        <svg class="cards__thread" id="cardsThread" aria-hidden="true">
+          <path id="cardsThreadPath" d="" fill="none" stroke="rgba(23, 50, 79, 0.24)" stroke-width="2.2" stroke-dasharray="3 9" stroke-linecap="round"/>
+        </svg>
+
+        <div class="cards" id="cards">
+          <!-- Card 1 -->
+          <button class="card" type="button" data-project="0" style="--rot:-2.8deg; --dy:0px; --tape:-4deg; --accent-c:#ffcf3f;">
+            <span class="card__tape" aria-hidden="true"></span>
+            <span class="card__inner">
+              <span class="card__media">
+                <img src="assets/proj_cursors.jpg" alt="Draftroom — live multi-cursor portfolio interface" decoding="async">
+              </span>
+              <span class="card__meta">Web, motion, 412K views</span>
+              <span class="card__row">
+                <span class="card__copy">
+                  <strong class="card__title">Draftroom</strong>
+                  <span class="card__desc">A portfolio built live by a crew of cursors.</span>
+                </span>
+                <span class="card__badge" aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 2 -->
+          <button class="card" type="button" data-project="1" style="--rot:2.2deg; --dy:64px; --tape:3deg; --accent-c:#ffb37a;">
+            <span class="card__tape" aria-hidden="true"></span>
+            <span class="card__inner">
+              <span class="card__media">
+                <img src="assets/proj_pawtrol.jpg" alt="TabCat — cartoon calico cat swatting distraction tabs" decoding="async">
+              </span>
+              <span class="card__meta">Mac app, 28K views</span>
+              <span class="card__row">
+                <span class="card__copy">
+                  <strong class="card__title">TabCat</strong>
+                  <span class="card__desc">A desktop calico that swats distraction tabs closed.</span>
+                </span>
+                <span class="card__badge" aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 3 -->
+          <button class="card" type="button" data-project="2" style="--rot:-1.9deg; --dy:18px; --tape:5deg; --accent-c:#ffc2d4;">
+            <span class="card__tape" aria-hidden="true"></span>
+            <span class="card__inner">
+              <span class="card__media">
+                <img src="assets/proj_anthesis.jpg" alt="Petalform — luminous 3D botanical flowers blooming" decoding="async">
+              </span>
+              <span class="card__meta">WebGL flower shop</span>
+              <span class="card__row">
+                <span class="card__copy">
+                  <strong class="card__title">Petalform</strong>
+                  <span class="card__desc">Every petal blooms in real time as you scroll.</span>
+                </span>
+                <span class="card__badge" aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 4 -->
+          <button class="card" type="button" data-project="3" style="--rot:2.5deg; --dy:14px; --tape:-3deg; --accent-c:#a9c1ff;">
+            <span class="card__tape" aria-hidden="true"></span>
+            <span class="card__inner">
+              <span class="card__media">
+                <img src="assets/proj_faceid.jpg" alt="NotchKey — MacBook notch expanding into face scan pill" decoding="async">
+              </span>
+              <span class="card__meta">Mac app, 11K views</span>
+              <span class="card__row">
+                <span class="card__copy">
+                  <strong class="card__title">NotchKey</strong>
+                  <span class="card__desc">Face unlock tucked right inside your MacBook notch.</span>
+                </span>
+                <span class="card__badge" aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 5 -->
+          <button class="card" type="button" data-project="4" style="--rot:-2.3deg; --dy:72px; --tape:2deg; --accent-c:#9be7c4;">
+            <span class="card__tape" aria-hidden="true"></span>
+            <span class="card__inner">
+              <span class="card__media">
+                <img src="assets/proj_orion.jpg" alt="Seatline — 3D concert stadium seat view visualization" decoding="async">
+              </span>
+              <span class="card__meta">3D seat picker, 19K views</span>
+              <span class="card__row">
+                <span class="card__copy">
+                  <strong class="card__title">Seatline</strong>
+                  <span class="card__desc">Preview your real sightline from any arena seat.</span>
+                </span>
+                <span class="card__badge" aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 6 -->
+          <button class="card" type="button" data-project="5" style="--rot:1.8deg; --dy:26px; --tape:-5deg; --accent-c:#d9b8ff;">
+            <span class="card__tape" aria-hidden="true"></span>
+            <span class="card__inner">
+              <span class="card__media">
+                <img src="assets/proj_idrop.jpg" alt="Fling — photo card flying from smartphone to laptop" decoding="async">
+              </span>
+              <span class="card__meta">iPhone and Mac, 14K views</span>
+              <span class="card__row">
+                <span class="card__copy">
+                  <strong class="card__title">Fling</strong>
+                  <span class="card__desc">Flick a photo off your phone straight onto your desk.</span>
+                </span>
+                <span class="card__badge" aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE (~2,200 m - 620 m) -->
+    <section class="experience" id="experience" aria-labelledby="expTitle">
+      <div class="experience__head">
+        <p class="eyebrow">Work and study</p>
+        <h2 class="title split-title" id="expTitle" data-split>Experience.</h2>
+      </div>
+
+      <div class="route" id="route">
+        <svg class="route__svg" id="routeSvg" aria-hidden="true">
+          <path class="route__dots" id="routeDots" d="" fill="none"/>
+          <path class="route__trail" id="routeTrail" d="" fill="none"/>
+          <g class="route__plane" id="routePlane" transform="translate(0,0)">
+            <path d="M16 0 L-12 -10 L-6 0 L-12 10 Z" fill="#ff5a2b" stroke="#fffdf8" stroke-width="2.6" stroke-linejoin="round"/>
+          </g>
+        </svg>
+
+        <article class="stop" data-stop="0">
+          <span class="stop__node" aria-hidden="true"></span>
+          <div class="stop__card">
+            <span class="stop__date">October 2026</span>
+            <h3 class="stop__role">Speaker, Creative Code Summit</h3>
+            <p class="stop__place">My first live hardware talk</p>
+            <p class="stop__desc">Built a wall of motion-reactive paper planes driven over Wi-Fi and walked 300 developers through live debugging on stage.</p>
+            <ul class="stop__chips">
+              <li>ESP32</li>
+              <li>WebSockets</li>
+              <li>Live demos</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="stop stop--right" data-stop="1">
+          <span class="stop__node" aria-hidden="true"></span>
+          <div class="stop__card">
+            <span class="stop__date">2025 – Present</span>
+            <h3 class="stop__role">Independent Creative Developer</h3>
+            <p class="stop__place">Remote · Worldwide</p>
+            <p class="stop__desc">Partnering with indie founders and design studios to ship interactive launch pages, tactile macOS tools, and playful AI prototypes.</p>
+            <ul class="stop__chips">
+              <li>TypeScript</li>
+              <li>Three.js</li>
+              <li>Swift</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="stop" data-stop="2">
+          <span class="stop__node" aria-hidden="true"></span>
+          <div class="stop__card">
+            <span class="stop__date">2024 – Present</span>
+            <h3 class="stop__role">Building in public</h3>
+            <p class="stop__place">YouTube &amp; Instagram · 680K+ views</p>
+            <p class="stop__desc">Weekly bite-sized devlogs breaking down how strange software gets made — from shader math to notch animations and tiny desktop pets.</p>
+            <ul class="stop__chips">
+              <li>Shaders</li>
+              <li>Motion</li>
+              <li>DaVinci Resolve</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="stop stop--right" data-stop="3">
+          <span class="stop__node" aria-hidden="true"></span>
+          <div class="stop__card">
+            <span class="stop__date">2023 – Present</span>
+            <h3 class="stop__role">B.S., Computer Science</h3>
+            <p class="stop__place">Undergraduate · Graphics &amp; HCI</p>
+            <p class="stop__desc">Researching expressive input devices, real-time procedural rendering, and software that feels a little more human.</p>
+            <ul class="stop__chips">
+              <li>Python</li>
+              <li>C++</li>
+              <li>Arduino</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT & LANDING (80 m -> 0 m) -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__grid">
+        <div class="contact__copy">
+          <p class="eyebrow eyebrow--night">Get in touch</p>
+          <h2 class="contact__title" id="contactTitle">
+            Let's <span class="underline-wrap">land<svg class="hand-underline" viewBox="0 0 240 24" fill="none" aria-hidden="true"><path id="handUnderlinePath" d="M4 16 C64 4 176 22 236 10" stroke="#ff5a2b" stroke-width="5.5" stroke-linecap="round"/></svg></span><br>
+            your next idea.<span class="cursor" aria-hidden="true"></span>
+          </h2>
+          <p class="contact__lead">Have a weird prototype, launch site, or desktop tool in mind? Drop a note and let's build something people actually smile at.</p>
+          <div class="contact__actions">
+            <a class="contact__link" href="mailto:hello@nicopark.dev" id="contactMailLink">
+              Say hello via email <span aria-hidden="true">↗</span>
+            </a>
+            <button class="contact__copy-btn" type="button" id="copyEmailBtn" aria-live="polite">
+              Copy address
+            </button>
+          </div>
+        </div>
+
+        <div class="landing" id="landing" aria-hidden="true">
+          <div class="landing__shadow" id="landingShadow"></div>
+          <div class="landing__line" id="landingLine"></div>
+          <div class="landing__ring" id="landingRing"></div>
+          <span class="landing__puff landing__puff--l"></span>
+          <span class="landing__puff landing__puff--r"></span>
+          <p class="landing__caption" id="landingCaption">Touchdown. Mug intact.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MINI-GAME STRIP & FOOTER ===================== -->
+  <footer class="strip">
+    <div class="game" id="gameWrap">
+      <canvas class="game__canvas" id="gameCanvas" height="112" aria-label="Bracket Hopper mini-game. Press space or click to jump over code brackets."></canvas>
+      <p class="game__hint" id="gameHint">Press space or tap to play</p>
+    </div>
+
+    <div class="foot">
+      <div class="foot__socials">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://youtube.com" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <a class="foot__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+
+      <div class="foot__score">
+        <button class="foot__jump" type="button" id="gameJumpBtn">Jump</button>
+        <span class="foot__stat">Score <strong id="gameScore">0</strong></span>
+        <span class="foot__stat foot__best">Best <strong id="gameBest">0</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== PROJECT DETAIL MODAL ===================== -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__sheet">
+      <button class="modal__close" type="button" id="modalClose" aria-label="Close project details">✕</button>
+      <div class="modal__media">
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div class="modal__body">
+        <div class="modal__top">
+          <span class="modal__meta" id="modalMeta"></span>
+          <span class="modal__index" id="modalIndex">01 / 06</span>
+        </div>
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p class="modal__summary" id="modalSummary"></p>
+        <ul class="modal__highlights" id="modalHighlights"></ul>
+        <div class="modal__tags" id="modalTags"></div>
+        <div class="modal__nav">
+          <button class="modal__btn" type="button" id="modalPrev">← Previous</button>
+          <a class="modal__cta" id="modalLink" href="#contact" data-close-modal>Ask about this build ↗</a>
+          <button class="modal__btn" type="button" id="modalNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
